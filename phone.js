@@ -1297,7 +1297,9 @@ screen.addEventListener("pointerup", event => {
 });
 screen.addEventListener("pointercancel", () => { start = null; });
 homeButton.addEventListener("click", () => home(view.querySelector(".app")?.dataset.currentApp));
+document.addEventListener("pointerdown", () => document.documentElement.classList.remove("keyboard-navigation"));
 document.addEventListener("keydown", event => {
+  if (event.key === "Tab") document.documentElement.classList.add("keyboard-navigation");
   if (event.altKey || event.ctrlKey || event.metaKey) return;
   if (stage === "lock" && event.key === "ArrowUp") { event.preventDefault(); passcode(); }
   if (stage === "pad") {
@@ -1320,9 +1322,8 @@ function navigateFromHash() {
   }
 }
 function phoneScale() {
-  const desktop = window.innerWidth > 900;
-  const width = desktop ? (window.innerWidth - 80) * .50 : window.innerWidth - 24;
-  const height = window.innerHeight - (desktop ? 144 : 24);
+  const width = window.innerWidth - 24;
+  const height = window.innerHeight - 24;
   return Math.max(.25, Math.min(1, width / 407, height / 866));
 }
 function fitPhone() { phoneStage.style.setProperty("--phone-scale", phoneScale()); }
@@ -1330,6 +1331,7 @@ window.addEventListener("resize", fitPhone);
 fitPhone();
 window.addEventListener("hashchange", navigateFromHash);
 navigateFromHash();
+
 
 
 
